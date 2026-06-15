@@ -3,12 +3,6 @@ import { componentRegistry } from "../../quartz/components/registry"
 export type { CreatedModifiedDateOptions } from "./created-modified-date"
 export type { SyntaxHighlightingOptions } from "./syntax-highlighting"
 export type { ObsidianFlavoredMarkdownOptions } from "./obsidian-flavored-markdown"
-export type { GfmOptions } from "./github-flavored-markdown"
-export type { TableOfContentsTransformerOptions, TocEntry } from "./table-of-contents"
-export type { CrawlLinksOptions } from "./crawl-links"
-export type { DescriptionOptions } from "./description"
-export type { Args, LatexOptions } from "./latex"
-export type { ShadowContentIndexEntry, ShadowIndexBlob, ShadowIndexFile } from "./encrypted-pages"
 export type { ContentDetails, ContentIndexMap } from "./content-index"
 export type { ImageOptions, SocialImageFileData, SocialImageOptions, UserOpts } from "./og-image"
 export type { ContentPageOptions } from "./content-page"
@@ -19,10 +13,12 @@ export type { BacklinksOptions } from "./backlinks"
 export type { ContentMetaOptions } from "./content-meta"
 export type { BreadcrumbOptions } from "./breadcrumbs"
 export type { FooterOptions } from "./footer"
+export type { GfmOptions } from "./github-flavored-markdown"
+export type { TableOfContentsTransformerOptions, TocEntry } from "./table-of-contents"
+export type { CrawlLinksOptions } from "./crawl-links"
+export type { DescriptionOptions } from "./description"
+export type { Args, LatexOptions } from "./latex"
 export { tokenClassifierTransformer } from "./syntax-highlighting"
-export { TableOfContents } from "./table-of-contents"
-export { FontFileEntry, FontSpecification, GoogleFontFile, ProcessedFontResult, QuartzFontRegistry, FontsEmitter, FontsOptions } from "./fonts"
-export { EncryptedPage, EncryptedPageComponentOptions, EncryptedContentIndexOptions, EncryptedPagesOptions, SHADOW_INDEX_VERSION, decrypt, encryptAesGcm } from "./encrypted-pages"
 export { CustomOgImagesEmitterName } from "./og-image"
 export { CanvasBackgroundStyle, CanvasColor, CanvasData, CanvasEdge, CanvasEnd, CanvasFileNode, CanvasGroupNode, CanvasLinkNode, CanvasNode, CanvasSide, CanvasTextNode, CanvasBody, CanvasFrame, CanvasPageOptions } from "./canvas-page"
 export { ContentBody, ContentBodyOptions } from "./content-page"
@@ -32,6 +28,8 @@ export { ContentMeta } from "./content-meta"
 export { BasesEntry, BasesView, FilterNode, GroupBy, PropertyConfig, SortDirection, SummaryType, ViewRenderer, ViewRendererProps, ViewTypeRegistration, BasesBody, registerCustomViews, viewRegistry, compile, evaluate, evaluateFilter, resolvePropertyValue, BasesData, BasesPageOptions } from "./bases-page"
 export { NotePropertiesComponent, NotePropertiesComponentOptions, NotePropertiesOptions } from "./note-properties"
 export { ExcalidrawData, ExcalidrawElement, ExcalidrawBody, ExcalidrawFrame, ExcalidrawPageOptions } from "./obsidian-plugin-excalidraw"
+export { TableOfContents } from "./table-of-contents"
+export { FontFileEntry, FontSpecification, GoogleFontFile, ProcessedFontResult, QuartzFontRegistry, FontsEmitter, FontsOptions } from "./fonts"
 
 export const plugins: Record<string, Record<string, (...args: unknown[]) => void>> = {
   "created-modified-date": {
@@ -42,37 +40,6 @@ export const plugins: Record<string, Record<string, (...args: unknown[]) => void
   },
   "obsidian-flavored-markdown": {
     ObsidianFlavoredMarkdown: (...args: unknown[]) => { componentRegistry.setOptionOverrides("obsidian-flavored-markdown", args[0] as Record<string, unknown>); },
-  },
-  "github-flavored-markdown": {
-    GitHubFlavoredMarkdown: (...args: unknown[]) => { componentRegistry.setOptionOverrides("github-flavored-markdown", args[0] as Record<string, unknown>); },
-  },
-  "table-of-contents": {
-    TableOfContentsTransformer: (...args: unknown[]) => { componentRegistry.setOptionOverrides("table-of-contents", args[0] as Record<string, unknown>); },
-  },
-  "crawl-links": {
-    CrawlLinks: (...args: unknown[]) => { componentRegistry.setOptionOverrides("crawl-links", args[0] as Record<string, unknown>); },
-  },
-  "description": {
-    Description: (...args: unknown[]) => { componentRegistry.setOptionOverrides("description", args[0] as Record<string, unknown>); },
-  },
-  "latex": {
-    Latex: (...args: unknown[]) => { componentRegistry.setOptionOverrides("latex", args[0] as Record<string, unknown>); },
-  },
-  "hard-line-breaks": {
-    HardLineBreaks: (...args: unknown[]) => { componentRegistry.setOptionOverrides("hard-line-breaks", args[0] as Record<string, unknown>); },
-  },
-  "fonts": {
-    Fonts: (...args: unknown[]) => { componentRegistry.setOptionOverrides("fonts", args[0] as Record<string, unknown>); },
-  },
-  "remove-draft": {
-    RemoveDrafts: (...args: unknown[]) => { componentRegistry.setOptionOverrides("remove-draft", args[0] as Record<string, unknown>); },
-  },
-  "unlisted-pages": {
-    UnlistedPages: (...args: unknown[]) => { componentRegistry.setOptionOverrides("unlisted-pages", args[0] as Record<string, unknown>); },
-  },
-  "encrypted-pages": {
-    EncryptedContentIndex: (...args: unknown[]) => { componentRegistry.setOptionOverrides("encrypted-pages", args[0] as Record<string, unknown>); },
-    EncryptedPages: (...args: unknown[]) => { componentRegistry.setOptionOverrides("encrypted-pages", args[0] as Record<string, unknown>); },
   },
   "alias-redirects": {
     AliasRedirects: (...args: unknown[]) => { componentRegistry.setOptionOverrides("alias-redirects", args[0] as Record<string, unknown>); },
@@ -138,22 +105,38 @@ export const plugins: Record<string, Record<string, (...args: unknown[]) => void
   "obsidian-plugin-excalidraw": {
     ExcalidrawPage: (...args: unknown[]) => { componentRegistry.setOptionOverrides("obsidian-plugin-excalidraw", args[0] as Record<string, unknown>); },
   },
+  "github-flavored-markdown": {
+    GitHubFlavoredMarkdown: (...args: unknown[]) => { componentRegistry.setOptionOverrides("github-flavored-markdown", args[0] as Record<string, unknown>); },
+  },
+  "table-of-contents": {
+    TableOfContentsTransformer: (...args: unknown[]) => { componentRegistry.setOptionOverrides("table-of-contents", args[0] as Record<string, unknown>); },
+  },
+  "crawl-links": {
+    CrawlLinks: (...args: unknown[]) => { componentRegistry.setOptionOverrides("crawl-links", args[0] as Record<string, unknown>); },
+  },
+  "description": {
+    Description: (...args: unknown[]) => { componentRegistry.setOptionOverrides("description", args[0] as Record<string, unknown>); },
+  },
+  "latex": {
+    Latex: (...args: unknown[]) => { componentRegistry.setOptionOverrides("latex", args[0] as Record<string, unknown>); },
+  },
+  "hard-line-breaks": {
+    HardLineBreaks: (...args: unknown[]) => { componentRegistry.setOptionOverrides("hard-line-breaks", args[0] as Record<string, unknown>); },
+  },
+  "fonts": {
+    Fonts: (...args: unknown[]) => { componentRegistry.setOptionOverrides("fonts", args[0] as Record<string, unknown>); },
+  },
+  "remove-draft": {
+    RemoveDrafts: (...args: unknown[]) => { componentRegistry.setOptionOverrides("remove-draft", args[0] as Record<string, unknown>); },
+  },
+  "unlisted-pages": {
+    UnlistedPages: (...args: unknown[]) => { componentRegistry.setOptionOverrides("unlisted-pages", args[0] as Record<string, unknown>); },
+  },
 }
 
 export const CreatedModifiedDate = plugins["created-modified-date"].CreatedModifiedDate
 export const SyntaxHighlighting = plugins["syntax-highlighting"].SyntaxHighlighting
 export const ObsidianFlavoredMarkdown = plugins["obsidian-flavored-markdown"].ObsidianFlavoredMarkdown
-export const GitHubFlavoredMarkdown = plugins["github-flavored-markdown"].GitHubFlavoredMarkdown
-export const TableOfContentsTransformer = plugins["table-of-contents"].TableOfContentsTransformer
-export const CrawlLinks = plugins["crawl-links"].CrawlLinks
-export const Description = plugins["description"].Description
-export const Latex = plugins["latex"].Latex
-export const HardLineBreaks = plugins["hard-line-breaks"].HardLineBreaks
-export const Fonts = plugins["fonts"].Fonts
-export const RemoveDrafts = plugins["remove-draft"].RemoveDrafts
-export const UnlistedPages = plugins["unlisted-pages"].UnlistedPages
-export const EncryptedContentIndex = plugins["encrypted-pages"].EncryptedContentIndex
-export const EncryptedPages = plugins["encrypted-pages"].EncryptedPages
 export const AliasRedirects = plugins["alias-redirects"].AliasRedirects
 export const ContentIndex = plugins["content-index"].ContentIndex
 export const Favicon = plugins["favicon"].Favicon
@@ -176,3 +159,12 @@ export const BasesPage = plugins["bases-page"].BasesPage
 export const BasesTransformer = plugins["bases-page"].BasesTransformer
 export const NoteProperties = plugins["note-properties"].NoteProperties
 export const ExcalidrawPage = plugins["obsidian-plugin-excalidraw"].ExcalidrawPage
+export const GitHubFlavoredMarkdown = plugins["github-flavored-markdown"].GitHubFlavoredMarkdown
+export const TableOfContentsTransformer = plugins["table-of-contents"].TableOfContentsTransformer
+export const CrawlLinks = plugins["crawl-links"].CrawlLinks
+export const Description = plugins["description"].Description
+export const Latex = plugins["latex"].Latex
+export const HardLineBreaks = plugins["hard-line-breaks"].HardLineBreaks
+export const Fonts = plugins["fonts"].Fonts
+export const RemoveDrafts = plugins["remove-draft"].RemoveDrafts
+export const UnlistedPages = plugins["unlisted-pages"].UnlistedPages
