@@ -312,7 +312,7 @@ function trySymlink(target: string, linkPath: string, hostPeerPath?: string): vo
   } catch (err: unknown) {
     const error = err as NodeJS.ErrnoException
     if (error.code === "EEXIST") return
-    if (error.code === "EPERM" && process.platform === "win32") {
+    if (process.platform === "win32") {
       try {
         const winTarget = hostPeerPath || path.resolve(path.dirname(linkPath), target)
         fs.symlinkSync(winTarget, linkPath, "junction")
@@ -345,8 +345,14 @@ function linkPeerDependencies(pluginDir: string): void {
       const stat = fs.lstatSync(peerNodeModulesPath)
       if (stat.isSymbolicLink()) {
         shouldLink = false
+      } else if (stat.isDirectory()) {
+        const files = fs.readdirSync(peerNodeModulesPath)
+        if (files.length > 0) {
+          shouldLink = false
+        } else {
+          fs.rmSync(peerNodeModulesPath, { recursive: true, force: true })
+        }
       } else {
-        // It exists but is a real directory or file, remove it
         fs.rmSync(peerNodeModulesPath, { recursive: true, force: true })
       }
     } catch (err: any) {
@@ -403,7 +409,7 @@ function buildInstalledPlugin(pluginDir: string, name: string, verbose?: boolean
     execSync("npm install --ignore-scripts", {
       cwd: pluginDir,
       stdio: verbose ? "inherit" : "pipe",
-      timeout: 120_000,
+      timeout: 600_000,
     })
 
     if (shouldBuild) {
@@ -413,14 +419,14 @@ function buildInstalledPlugin(pluginDir: string, name: string, verbose?: boolean
       execSync("npm run build", {
         cwd: pluginDir,
         stdio: verbose ? "inherit" : "pipe",
-        timeout: 120_000,
+        timeout: 600_000,
       })
     }
 
     execSync("npm prune --omit=dev", {
       cwd: pluginDir,
       stdio: verbose ? "inherit" : "pipe",
-      timeout: 60_000,
+      timeout: 300_000,
     })
 
     linkPeerDependencies(pluginDir)
@@ -507,6 +513,7 @@ export async function installPlugin(
         if (options.verbose) {
           console.log(styleText("cyan", `→`), `Plugin ${spec.name} already installed`)
         }
+        linkPeerDependencies(pluginDir)
         return { pluginDir, nativeDeps: collectNativeDeps(pluginDir) }
       }
     } else {
@@ -515,6 +522,7 @@ export async function installPlugin(
         if (options.verbose) {
           console.log(styleText("cyan", `→`), `Plugin ${spec.name} already installed`)
         }
+        linkPeerDependencies(pluginDir)
         return { pluginDir, nativeDeps: collectNativeDeps(pluginDir) }
       } catch {
         // If git operations fail, re-clone

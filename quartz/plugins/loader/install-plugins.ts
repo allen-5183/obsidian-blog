@@ -1,10 +1,21 @@
 #!/usr/bin/env node
 import { installPlugins, parsePluginSource } from "./gitLoader.js"
-import config from "../../../quartz.js"
+import fs from "fs"
+import path from "path"
+import YAML from "yaml"
 
 async function main() {
-  const quartzConfig: any = config
-  const externalPlugins = quartzConfig.externalPlugins || []
+  let externalPlugins: string[] = []
+  try {
+    const configPath = path.join(process.cwd(), "quartz.config.yaml")
+    if (fs.existsSync(configPath)) {
+      const raw = fs.readFileSync(configPath, "utf-8")
+      const yaml = YAML.parse(raw) as any
+      externalPlugins = yaml.externalPlugins || []
+    }
+  } catch (e) {
+    // ignore
+  }
 
   if (externalPlugins.length === 0) {
     console.log("No external plugins to install.")
