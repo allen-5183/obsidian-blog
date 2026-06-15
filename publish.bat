@@ -4,12 +4,12 @@ echo ====================
 echo Sync Vault  
 echo ====================  
 
-rmdir /s /q "C:\cloud\project\quartz\content\¼ÒªO"
-rmdir /s /q "C:\cloud\project\quartz\content\¨C¤é¦æµ{"
-rmdir /s /q "C:\cloud\project\quartz\content\¨C¤éµ§°O"
-rmdir /s /q "C:\cloud\project\quartz\content\§Úªº§ë¸ê"
+rmdir /s /q "C:\cloud\project\quartz\content\æ¨¡æ¿"
+rmdir /s /q "C:\cloud\project\quartz\content\æ¯æ—¥è¡Œç¨‹"
+rmdir /s /q "C:\cloud\project\quartz\content\æ¯æ—¥ç­†è¨˜"
+rmdir /s /q "C:\cloud\project\quartz\content\æˆ‘çš„æŠ•è³‡"
 
-robocopy "C:\Users\allen\Obsidian Vault\Allen Vault" "C:\cloud\project\quartz\content" /MIR /XD .obsidian ¼ÒªO ¨C¤é¦æµ{ ¨C¤éµ§°O §Úªº§ë¸ê
+robocopy "C:\Users\allen\Obsidian Vault\Allen Vault" "C:\cloud\project\quartz\content" /MIR /XD .obsidian æ¨¡æ¿ æ¯æ—¥è¡Œç¨‹ æ¯æ—¥ç­†è¨˜ æˆ‘çš„æŠ•è³‡
 
 echo ====================  
 echo Quartz Build  
