@@ -8,13 +8,12 @@ configuration:
     provider: plausible
   locale: zh-TW
   baseUrl: obsidian-blog-a9w.pages.dev
-  ignorePatterns:
-    - "**/筆記軟件/**"
-    - 每日筆記
-    - private
-    - templates
-    - .obsidian
-    - 模板
+  ignorePatterns: [
+    "**/筆記軟件/**",
+    "**/每日筆記/**",
+    "**/模板/**",
+    "**/.obsidian/**"
+  ],
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
