@@ -6,6 +6,11 @@ echo ====================
   
 rem robocopy "C:\Users\allen\Obsidian Vault\Allen Vault" "C:\Users\allen\quartz\content" /MIR /XD "C:\Users\allen\Obsidian Vault\Allen Vault\.obsidian"
 
+rmdir /s /q "C:\cloud\project\quartz\content\模板"
+rmdir /s /q "C:\cloud\project\quartz\content\每日筆記"
+rmdir /s /q "C:\cloud\project\quartz\content\每日行程"
+rmdir /s /q "C:\cloud\project\quartz\content\我的投資"
+
 robocopy "C:\Users\allen\Obsidian Vault\Allen Vault" "C:\cloud\project\quartz\content" /MIR ^
 /XD ^
 "C:\Users\allen\Obsidian Vault\Allen Vault\.obsidian" ^
